@@ -1,0 +1,52 @@
+{
+  "name": "blockforge-launcher",
+  "productName": "Arch Launcher",
+  "version": "1.0.0",
+  "description": "A Minecraft launcher with Microsoft/offline login, Fabric, Forge, profiles and automatic Java.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "minecraft-launcher-core": "^3.18.2",
+    "msmc": "^5.0.5",
+    "tar": "^7.4.3"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.arch.launcher",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**",
+      "renderer/**",
+      "build/icons/*.png"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico",
+      "artifactName": "ArchLauncher-Setup.${ext}"
+    },
+    "mac": {
+      "target": "dmg",
+      "artifactName": "ArchLauncher.${ext}"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "build/icons",
+      "category": "Game",
+      "artifactName": "ArchLauncher.${ext}",
+      "executableName": "arch-launcher"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "author": "Arch Launcher"
+}
